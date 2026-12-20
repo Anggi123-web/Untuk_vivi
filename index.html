@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff2f8" />
+  <title>For Vivi — Dari Anggi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone-shell">
+    <main class="stage" id="stage" aria-label="Halaman kejutan bunga lily pink dari Anggi untuk Vivi">
+      <!-- Lapisan langit, grid pixel lembut, dan awan -->
+      <div class="sky-grid" aria-hidden="true"></div>
+      <div class="clouds" aria-hidden="true">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+      </div>
+
+      <!-- Judul "FOR VIVI" di bagian atas saat aktif -->
+      <header class="top-banner hidden" id="topBanner">
+        <div class="for-you-title">FOR VIVI</div>
+        <div class="pair-tags">
+          <span class="tag tag-boy">Dari Anggi</span>
+          <span class="tag-heart" aria-hidden="true">♥</span>
+          <span class="tag tag-girl">Untuk Vivi</span>
+        </div>
+      </header>
+
+      <!-- Canvas utama tempat Anggi, kupu-kupu, hati & kelopak lily bergerak -->
+      <canvas id="pixelCanvas"></canvas>
+
+      <!-- Padang rumput pixel di bagian bawah -->
+      <div class="meadow" aria-hidden="true">
+        <div class="meadow-trim"></div>
+      </div>
+
+      <!-- Kartu pembuka khusus layar HP (sebelum tap pertama) -->
+      <section class="welcome-card" id="welcomeCard" role="region" aria-label="Sambutan untuk Vivi">
+        <div class="badge">✦ FOR VIVI ✦</div>
+        <h1>Hai Vivi,<br />Ada Lily Pink Untukmu!</h1>
+        <p class="subtitle">
+          Ada kiriman kecil dari <strong>Anggi</strong>. Sentuh tombol di bawah
+          atau tap layarnya untuk melihatnya ya!
+        </p>
+        <div class="preview-pills" aria-hidden="true">
+          <span class="tag tag-boy">♂ Anggi</span>
+          <span class="tag tag-girl">✿ Lily Pink</span>
+        </div>
+        <button type="button" class="pixel-btn primary-btn" id="summonBtn">
+          <span class="btn-icon" aria-hidden="true">✿</span>
+          <span>Buka Kejutan</span>
+        </button>
+      </section>
+
+      <!-- Kontrol ramah jempol di bagian bawah HP -->
+      <nav class="bottom-dock hidden" id="bottomDock" aria-label="Kontrol interaksi">
+        <p class="hint" id="hint">Tap layar untuk panggil Anggi, atau tap Anggi-nya ya!</p>
+        <div class="dock-buttons">
+          <button type="button" class="pixel-btn dock-btn" id="giftBtn">
+            ♥ Kasih Bunga
+          </button>
+          <button type="button" class="pixel-btn dock-btn" id="petalsBtn">
+            ✿ Kelopak
+          </button>
+          <button type="button" class="pixel-btn dock-btn icon-btn" id="soundBtn" aria-label="Suara">
+            ♪ ON
+          </button>
+          <button type="button" class="pixel-btn dock-btn ghost-btn icon-btn" id="resetBtn" aria-label="Ulang">
+            ↺
+          </button>
+        </div>
+        <a
+          href="https://wa.me/6282210530242?text=Hai%20Anggi%2C%20makasih%20ya%20bunga%20lily%20pink-nya!%20Aku%20sayang%20kamu%20%F0%9F%8C%B8%F0%9F%92%97"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pixel-btn wa-btn"
+          id="waBtn"
+        >
+          <span aria-hidden="true">💬</span>
+          <span>Hubungi Anggi</span>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

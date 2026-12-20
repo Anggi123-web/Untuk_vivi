@@ -1,0 +1,441 @@
+:root {
+  --bg-outer: #f5dce8;
+  --bg-top: #fff6fa;
+  --bg-mid: #ffeaf4;
+  --bg-bottom: #ffdce9;
+  --ink: #352330;
+  --ink-soft: #755469;
+  --pink-main: #ff6fa5;
+  --pink-dark: #d9487f;
+  --pink-light: #ffc8df;
+  --blue-light: #cde9ff;
+  --blue-ink: #2c5b84;
+  --cream: #fffcf9;
+  --grass-top: #a3e4a6;
+  --grass-main: #7dcd89;
+  --grass-deep: #5eb06d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: 'Silkscreen', 'Courier New', monospace;
+  color: var(--ink);
+  background: var(--bg-outer);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* Bingkai khusus handphone: layar penuh di HP, rapi portrait di desktop */
+.phone-shell {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 20% 20%, #fff0f7 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, #ffd8ea 0%, transparent 45%),
+    var(--bg-outer);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 440px;
+  max-height: 920px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 62%, var(--bg-bottom) 100%);
+  cursor: pointer;
+}
+
+@media (min-width: 500px) {
+  .phone-shell {
+    padding: 16px;
+  }
+
+  .stage {
+    height: min(92dvh, 840px);
+    aspect-ratio: 9 / 16;
+    width: auto;
+    max-width: 440px;
+    border: 5px solid var(--ink);
+    border-radius: 26px;
+    box-shadow:
+      0 14px 36px rgba(53, 35, 48, 0.18),
+      0 6px 0 rgba(53, 35, 48, 0.2);
+  }
+}
+
+/* Grid pixel lembut */
+.sky-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 138, 185, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 138, 185, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+/* Awan pixel */
+.clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  width: 20px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    14px 0 0 rgba(255, 255, 255, 0.9),
+    28px 0 0 rgba(255, 255, 255, 0.9),
+    42px 0 0 rgba(255, 255, 255, 0.9),
+    14px -10px 0 rgba(255, 255, 255, 0.9),
+    28px -10px 0 rgba(255, 255, 255, 0.9),
+    6px 8px 0 rgba(255, 212, 232, 0.55),
+    20px 8px 0 rgba(255, 212, 232, 0.55),
+    34px 8px 0 rgba(255, 212, 232, 0.55);
+  animation: drift linear infinite;
+}
+
+.cloud-1 {
+  top: 14%;
+  left: -90px;
+  animation-duration: 24s;
+}
+
+.cloud-2 {
+  top: 26%;
+  left: -110px;
+  opacity: 0.8;
+  animation-duration: 33s;
+  animation-delay: -13s;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-90px);
+  }
+  to {
+    transform: translateX(520px);
+  }
+}
+
+/* Banner "FOR YOU" di bagian atas HP */
+.top-banner {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top, 14px));
+  left: 16px;
+  right: 16px;
+  z-index: 12;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.top-banner.hidden {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.for-you-title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--ink);
+  text-shadow:
+    3px 3px 0 #ffffff,
+    -2px -2px 0 #ffffff,
+    2px -2px 0 #ffffff,
+    -2px 2px 0 #ffffff;
+  margin-bottom: 8px;
+}
+
+.pair-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: rgba(255, 252, 249, 0.92);
+  border: 3px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(53, 35, 48, 0.16);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  font-size: 11px;
+  border: 2px solid var(--ink);
+}
+
+.tag-boy {
+  background: var(--blue-light);
+  color: var(--blue-ink);
+}
+
+.tag-girl {
+  background: var(--pink-light);
+  color: #8f2252;
+}
+
+.tag-heart {
+  color: var(--pink-main);
+  font-size: 14px;
+}
+
+/* Canvas utama */
+#pixelCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  z-index: 5;
+}
+
+/* Padang rumput bagian bawah */
+.meadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 204px;
+  background: linear-gradient(180deg, var(--grass-main) 0%, var(--grass-deep) 100%);
+  border-top: 5px solid var(--ink);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.meadow-trim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--grass-top) 0px,
+    var(--grass-top) 16px,
+    var(--grass-main) 16px,
+    var(--grass-main) 28px
+  );
+}
+
+/* Kartu sambutan khusus portrait HP */
+.welcome-card {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  width: calc(100% - 36px);
+  max-width: 340px;
+  padding: 24px 20px 22px;
+  background: var(--cream);
+  border: 4px solid var(--ink);
+  box-shadow:
+    0 8px 0 rgba(53, 35, 48, 0.2),
+    inset 0 0 0 4px var(--pink-light);
+  text-align: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.welcome-card.hidden {
+  opacity: 0;
+  transform: translate(-50%, -58%) scale(0.92);
+  pointer-events: none;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  background: var(--pink-light);
+  border: 3px solid var(--ink);
+}
+
+.welcome-card h1 {
+  font-size: 18px;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.preview-pills {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+/* Tombol pixel ramah sentuh HP */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: 'Silkscreen', 'Courier New', monospace;
+  font-size: 13px;
+  color: #ffffff;
+  background: var(--pink-main);
+  border: 4px solid var(--ink);
+  padding: 12px 20px;
+  cursor: pointer;
+  box-shadow:
+    inset -3px -3px 0 var(--pink-dark),
+    inset 3px 3px 0 #ff9cc2,
+    0 4px 0 var(--ink);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.pixel-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset -3px -3px 0 var(--pink-dark),
+    inset 3px 3px 0 #ff9cc2,
+    0 1px 0 var(--ink);
+}
+
+.primary-btn {
+  width: 100%;
+  font-size: 14px;
+  padding: 14px 18px;
+}
+
+.btn-icon {
+  display: inline-block;
+  animation: pulseIcon 1.2s steps(2, end) infinite;
+}
+
+@keyframes pulseIcon {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+/* Kontrol bawah ramah jempol */
+.bottom-dock {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: max(14px, env(safe-area-inset-bottom, 12px));
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.bottom-dock.hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+.hint {
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 18px;
+  color: var(--ink);
+  background: rgba(255, 252, 249, 0.92);
+  border: 2px solid var(--ink);
+  padding: 3px 10px;
+  text-align: center;
+}
+
+.dock-buttons {
+  pointer-events: auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 7px;
+}
+
+.dock-btn {
+  font-size: 10px;
+  padding: 10px 8px;
+  border-width: 3px;
+  box-shadow:
+    inset -3px -3px 0 var(--pink-dark),
+    inset 3px 3px 0 #ff9cc2,
+    0 3px 0 var(--ink);
+}
+
+.dock-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset -3px -3px 0 var(--pink-dark),
+    inset 3px 3px 0 #ff9cc2,
+    0 1px 0 var(--ink);
+}
+
+.icon-btn {
+  padding: 10px 10px;
+}
+
+.ghost-btn {
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow:
+    inset -3px -3px 0 #e6d5de,
+    inset 3px 3px 0 #ffffff,
+    0 3px 0 var(--ink);
+}
+
+/* Tombol Hubungi Anggi (WhatsApp) */
+.wa-btn {
+  pointer-events: auto;
+  width: 100%;
+  text-decoration: none;
+  font-size: 12px;
+  padding: 11px 14px;
+  background: #3bc46c;
+  color: #ffffff;
+  border-width: 3px;
+  box-shadow:
+    inset -3px -3px 0 #23964d,
+    inset 3px 3px 0 #79e59e,
+    0 3px 0 var(--ink);
+}
+
+.wa-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset -3px -3px 0 #23964d,
+    inset 3px 3px 0 #79e59e,
+    0 1px 0 var(--ink);
+}
